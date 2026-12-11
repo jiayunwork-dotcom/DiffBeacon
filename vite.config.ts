@@ -2,6 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { diffbeaconSourceBoundary } from './scripts/web-source-boundary.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 
@@ -17,7 +18,7 @@ function projectRelativeSource(relativeSourcePath: string, sourcemapPath: string
 export default defineConfig({
   root: path.resolve(root, 'client'),
   base: process.env.BASE_PATH ?? '/',
-  plugins: [react()],
+  plugins: [react(), diffbeaconSourceBoundary({ repositoryRoot: root })],
   resolve: {
     alias: {
       '@': path.resolve(root, 'client/src'),

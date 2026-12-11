@@ -8,10 +8,20 @@ npm registry and GitHub on 2026-10-06; the published release today is `0.1.1`, p
 
 ## Unreleased
 
-No behaviour change is pending here. The Stage 17 pass that finalised the `v0.1.1` consumer release
-left the repository documentation, the consumer Action example pin and this file pointing at the
-published release; it changed no code, and it is recorded in
+The Stage 17 pass that finalised the `v0.1.1` consumer release left the repository documentation,
+the consumer Action example pin and this file pointing at the published release; it changed no code,
+and it is recorded in
 [`docs/audits/stage17-v0.1.1-release-finalization.md`](docs/audits/stage17-v0.1.1-release-finalization.md).
+
+### Fixed
+
+- Keep the private `diffbeacon-core` source out of the Pages artifact's source maps: the web build now
+  emits a client-only public map in `dist/assets` (exact `client/src` file/line/column resolution
+  preserved) and writes the complete same-build maps to git-ignored `.source-diagnostics/` with a
+  hash manifest. `scripts/pages-public-gate.mjs` runs before the Pages upload and fails the workflow
+  on any internal map, a map reference outside the public set, or an unreferenced copy of a complete
+  local diagnostic map. Browser-free regression coverage lives in
+  `tests/stage18.pages-source-boundary.test.ts`.
 
 ## 0.1.1 — 2026-10-08
 

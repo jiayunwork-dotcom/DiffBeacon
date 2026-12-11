@@ -52,6 +52,13 @@ jobs:
       # Browser qualification may build its own local-root fixture; make the deployable bytes last.
       - name: Build the repository-path web bundle
         run: BASE_PATH="/${{ github.event.repository.name }}/" npm run build:web
+      # The build sanitizes the maps inside dist (client/src coordinates only) and keeps the
+      # complete same-build maps under .source-diagnostics, outside the upload tree. This gate
+      # fails the job before the Pages artifact is configured or uploaded if dist carries any
+      # diffbeacon-core map data, a map a shipped script references outside the public set, or an
+      # unreferenced copy of a complete local diagnostic map.
+      - name: Gate the public source-map boundary
+        run: node scripts/pages-public-gate.mjs dist --base "/${{ github.event.repository.name }}/"
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - name: Upload the built site

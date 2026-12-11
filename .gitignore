@@ -1,5 +1,6 @@
 node_modules/
 dist/
+.source-diagnostics/
 !packages/action/dist/
 !packages/action/dist/index.js
 coverage/
